@@ -101,10 +101,34 @@ public final class Store {
     }
 
     // ---- last check status ----
-    public void saveLastCheck(String result) {
+    /**
+     * Result is stored as structured segments ({c:code, n:number, s:text}) so the
+     * status line can be re-rendered in whatever language the system is using now.
+     * The plain-text copy is kept for the toast / legacy fallback.
+     */
+    public void saveLastCheck(String result, JSONArray segments) {
         sp.edit().putLong("lastCheck", System.currentTimeMillis())
-                .putString("lastResult", result).apply();
+                .putString("lastResult", result)
+                .putString("lastResultSegments", segments == null ? "[]" : segments.toString())
+                .apply();
     }
     public long lastCheck() { return sp.getLong("lastCheck", 0); }
-    public String lastResult() { return sp.getString("lastResult", "还没检查过，先睡一觉再说。"); }
+    public String lastResult() { return sp.getString("lastResult", ""); }
+    public JSONArray lastResultSegments() { return readArray("lastResultSegments"); }
+
+    public static JSONObject segment(String code) {
+        JSONObject o = new JSONObject();
+        try { o.put("c", code); } catch (JSONException ignored) { }
+        return o;
+    }
+    public static JSONObject segment(String code, int n) {
+        JSONObject o = segment(code);
+        try { o.put("n", n); } catch (JSONException ignored) { }
+        return o;
+    }
+    public static JSONObject segment(String code, String s) {
+        JSONObject o = segment(code);
+        try { o.put("s", s); } catch (JSONException ignored) { }
+        return o;
+    }
 }

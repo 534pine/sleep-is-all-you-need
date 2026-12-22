@@ -4,7 +4,7 @@ package com.pine.sleepfirst;
 public final class Vendors {
     public static final class Vendor {
         public final String key;       // stable primary key stored in prefs
-        public final String label;     // display name
+        public final String label;     // English fallback; UI uses Labels.vendorLabel()
         public final String[] prefixes;
         public final boolean defaultOn;
         Vendor(String key, String label, boolean defaultOn, String... prefixes) {
@@ -19,11 +19,11 @@ public final class Vendors {
         new Vendor("meta",       "Meta",          false, "meta-llama", "meta"),
         new Vendor("xai",        "xAI",           false, "x-ai", "xai"),
         new Vendor("deepseek",   "DeepSeek",      true,  "deepseek"),
-        new Vendor("qwen",       "阿里 Qwen",      true,  "qwen", "alibaba"),
+        new Vendor("qwen",       "Alibaba Qwen",      true,  "qwen", "alibaba"),
         new Vendor("moonshot",   "Moonshot Kimi", false, "moonshotai", "moonshot"),
-        new Vendor("zhipu",      "智谱",           false, "z-ai", "thudm", "zhipu"),
+        new Vendor("zhipu",      "Zhipu",           false, "z-ai", "thudm", "zhipu"),
         new Vendor("mistral",    "Mistral",       false, "mistralai", "mistral"),
-        new Vendor("bytedance",  "字节跳动",        false, "bytedance-seed", "bytedance"),
+        new Vendor("bytedance",  "ByteDance",        false, "bytedance-seed", "bytedance"),
         new Vendor("minimax",    "MiniMax",       false, "minimax"),
         new Vendor("cohere",     "Cohere",        false, "cohere"),
         new Vendor("nvidia",     "NVIDIA",        false, "nvidia"),

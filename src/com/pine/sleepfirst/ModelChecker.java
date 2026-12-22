@@ -71,8 +71,10 @@ public final class ModelChecker {
             }
             store.saveSeenIds(seen, true);
         } catch (Exception e) {
-            String msg = "检查失败（" + e.getClass().getSimpleName() + "），先睡，稍后再试。";
-            store.saveLastCheck(msg);
+            JSONArray seg = new JSONArray().put(
+                    Store.segment("failed", e.getClass().getSimpleName()));
+            String msg = ResultText.render(ctx, seg);
+            store.saveLastCheck(msg, seg);
             return msg;
         }
 
@@ -83,25 +85,28 @@ public final class ModelChecker {
         } catch (Exception ignored) { }
 
         if (baseline) {
-            String msg = "基线已建立：记住了目录里 " + catalogueSize + " 个已有模型，不会为旧模型吵你。今晚安心睡。";
-            store.saveLastCheck(msg);
+            JSONArray seg = new JSONArray().put(Store.segment("baseline", catalogueSize));
+            String msg = ResultText.render(ctx, seg);
+            store.saveLastCheck(msg, seg);
             return msg;
         }
         if (fresh.length() == 0) {
             flushPendingIfAwake(ctx, store);
-            String msg = "没有新模型。AI 还没卷出新东西，继续睡。";
-            store.saveLastCheck(msg);
+            JSONArray seg = new JSONArray().put(Store.segment("none"));
+            String msg = ResultText.render(ctx, seg);
+            store.saveLastCheck(msg, seg);
             return msg;
         }
 
         store.addHistory(fresh);
-        String decision = deliver(ctx, store, fresh);
-        store.saveLastCheck(decision);
+        JSONArray seg = deliver(ctx, store, fresh);
+        String decision = ResultText.render(ctx, seg);
+        store.saveLastCheck(decision, seg);
         return decision;
     }
 
     /** Sleep-first delivery decision. */
-    private static String deliver(Context ctx, Store store, JSONArray fresh) {
+    private static JSONArray deliver(Context ctx, Store store, JSONArray fresh) {
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         boolean quiet = store.quietEnabled()
                 && Logic.isQuietHour(hour, store.quietStart(), store.quietEnd());
@@ -116,28 +121,28 @@ public final class ModelChecker {
             }
         } catch (JSONException ignored) { }
 
-        StringBuilder result = new StringBuilder("发现 " + fresh.length() + " 个新模型。");
+        JSONArray result = new JSONArray().put(Store.segment("found", fresh.length()));
 
         if (mode == Logic.MODE_ALARM && flagships.length() > 0) {
             Notifier.ringAlarm(ctx, flagships);
-            result.append("旗舰级，已按你的叛逆选项响闹钟。");
-            if (rest.length() > 0) result.append(queueOrNotify(ctx, store, rest, quiet));
-            return result.toString();
+            result.put(Store.segment("alarm_rang"));
+            if (rest.length() > 0) result.put(queueOrNotify(ctx, store, rest, quiet));
+            return result;
         }
         if (mode == Logic.MODE_IMMEDIATE) {
             Notifier.notifyBatch(ctx, fresh, false);
-            result.append("已立即通知。");
-            return result.toString();
+            result.put(Store.segment("immediate"));
+            return result;
         }
         // Digest mode (default): quiet hours queue for the morning summary.
-        result.append(queueOrNotify(ctx, store, fresh, quiet));
-        return result.toString();
+        result.put(queueOrNotify(ctx, store, fresh, quiet));
+        return result;
     }
 
-    private static String queueOrNotify(Context ctx, Store store, JSONArray items, boolean quiet) {
+    private static JSONObject queueOrNotify(Context ctx, Store store, JSONArray items, boolean quiet) {
         if (!quiet) {
             Notifier.notifyBatch(ctx, items, false);
-            return "已通知。";
+            return Store.segment("notified");
         }
         JSONArray pending = store.pending();
         try {
@@ -145,7 +150,7 @@ public final class ModelChecker {
         } catch (JSONException ignored) { }
         store.savePending(pending);
         Scheduler.scheduleDigest(ctx);
-        return "现在是静默时段，已存入睡醒简报，明早 " + store.quietEnd() + ":00 汇总。";
+        return Store.segment("queued", store.quietEnd());
     }
 
     /** Called when quiet hours end (or on app open): deliver the queued digest once. */
@@ -212,7 +217,7 @@ public final class ModelChecker {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(20000);
-        conn.setRequestProperty("User-Agent", "WhileYouSlept/1.0 (sleep-first model watcher)");
+        conn.setRequestProperty("User-Agent", "SleepIsAllYouNeed/1.1 (sleep-first model watcher)");
         conn.setRequestProperty("Accept", "application/json, application/rss+xml, text/xml");
         try {
             InputStream in = conn.getInputStream();

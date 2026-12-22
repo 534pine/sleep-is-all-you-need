@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Schlaf-Wächter</string>
+    <string name="slogan">Die KI schuftet. Du schläfst.\nIch passe bei neuen Modellen auf — und wecke dich standardmäßig nie dafür.</string>
+    <string name="status_title">Nachtwache</string>
+    <string name="status_watching">Auf Wache: Prüfung etwa alle 6 Stunden.</string>
+    <string name="status_not_started">Noch nicht auf Wache. Anbieter wählen und speichern.</string>
+    <string name="status_last_check">Letzte Prüfung: %1$s</string>
+    <string name="status_never_checked">Noch keine Prüfung. Erst mal schlafen.</string>
+    <string name="vendors_title">Welche Anbieter überwachen</string>
+    <string name="vendors_hint">Ich überwache nur die angehakten Anbieter. Was die anderen treiben, geht dich nichts an.</string>
+    <string name="vendor_openai">OpenAI</string>
+    <string name="vendor_anthropic">Anthropic</string>
+    <string name="vendor_google">Google</string>
+    <string name="vendor_meta">Meta</string>
+    <string name="vendor_xai">xAI</string>
+    <string name="vendor_deepseek">DeepSeek</string>
+    <string name="vendor_qwen">Alibaba Qwen</string>
+    <string name="vendor_moonshot">Moonshot Kimi</string>
+    <string name="vendor_zhipu">Zhipu</string>
+    <string name="vendor_mistral">Mistral</string>
+    <string name="vendor_bytedance">ByteDance</string>
+    <string name="vendor_minimax">MiniMax</string>
+    <string name="vendor_cohere">Cohere</string>
+    <string name="vendor_nvidia">NVIDIA</string>
+    <string name="vendor_microsoft">Microsoft</string>
+    <string name="mode_title">Wie ich dich wecke — oder nicht</string>
+    <string name="mode_digest_title">Morgens-Zusammenfassung (Schlaf-zuerst-Standard)</string>
+    <string name="mode_digest_desc">Neue Modelle aus den Ruhezeiten werden gesammelt und morgens als eine Zusammenfassung geliefert. Tagsüber gibt es sofort eine Benachrichtigung.</string>
+    <string name="mode_immediate_title">Sofort benachrichtigen</string>
+    <string name="mode_immediate_desc">Benachrichtigung, sobald etwas erscheint — auch mitten in der Nacht. Nur eine Benachrichtigung, kein Wecker.</string>
+    <string name="mode_alarm_title">Flaggschiff-Wecker (die rebellische Option)</string>
+    <string name="mode_alarm_desc">Nur Flaggschiff-Modelle (Opus / Ultra / Pro / Max u. a.) klingeln mit Vollbild-Wecker. Normale Releases landen in der Morgens-Zusammenfassung.</string>
+    <string name="quiet_title">Ruhezeiten</string>
+    <string name="quiet_hint">In diesem Fenster keine Benachrichtigungen; die Zusammenfassung kommt am Ende. Flaggschiffe im Wecker-Modus sind die Ausnahme.</string>
+    <string name="quiet_enable">Ruhezeiten aktivieren</string>
+    <string name="quiet_from">"Von "</string>
+    <string name="quiet_until">"  bis zum nächsten Tag "</string>
+    <string name="btn_save">Speichern und Wache starten</string>
+    <string name="btn_check_now">Jetzt prüfen</string>
+    <string name="btn_checking">Ich passe auf…</string>
+    <string name="btn_test_notif">Test-Benachrichtigung senden</string>
+    <string name="btn_battery">Hintergrundbetrieb erlauben (Akku-Whitelist)</string>
+    <string name="battery_hint">Manche ROMs killen Hintergrund-Apps gnadenlos. Die Whitelist macht die 6-Stunden-Prüfungen und die Morgens-Zusammenfassung zuverlässig.</string>
+    <string name="history_title">Zuletzt entdeckte Modelle</string>
+    <string name="history_empty">Noch nichts. Die KIs haben noch nichts Neues ausgebrütet — schlaf gut.</string>
+    <string name="flagship_badge">[Flaggschiff]</string>
+    <string name="footer_data_source">Daten: öffentlicher OpenRouter-Modellkatalog + offizielle Blog-RSS. Der Katalog kann hinter der echten Veröffentlichung herhinken; der erste Lauf erstellt nur eine Basislinie und meldet nie vorhandene Modelle.</string>
+    <string name="toast_test_sent">Test-Benachrichtigung gesendet. Nur ein Test — schlaf weiter.</string>
+    <string name="toast_pick_vendor">Hake mindestens einen Anbieter an, sonst bewache ich nichts.</string>
+    <string name="toast_started">Wache gestartet. Du schläfst, die KIs schuften.</string>
+    <string name="toast_exact_alarm">Der Wecker-Modus braucht die Berechtigung für exakte Wecker — bitte in den Einstellungen aktivieren.</string>
+    <string name="toast_battery_done">Schon auf der Whitelist. Die Nachtwache ist sicher.</string>
+    <string name="channel_digest_name">Morgens-Zusammenfassung</string>
+    <string name="channel_digest_desc">Zusammenfassung neuer Modelle. Die KI schuftet, du schläfst.</string>
+    <string name="channel_alarm_name">Flaggschiff-Wecker</string>
+    <string name="channel_alarm_desc">Weckt dich nur für Flaggschiff-Modelle — und nur, wenn du es aktiviert hast.</string>
+    <string name="notif_single_title">%1$s hat ein neues Modell veröffentlicht</string>
+    <string name="notif_single_body">Während du schliefst, hat %1$s %2$s veröffentlicht. Die Schufterei ist vorbei — schau es dir wach an.</string>
+    <string name="notif_many_intro">Während du schliefst, haben die KIs das ausgebrütet:</string>
+    <string name="notif_many_outro">Keine Eile — schau es dir wach an.</string>
+    <string name="alarm_notif_title">Flaggschiff-Modell veröffentlicht (du wolltest geweckt werden)</string>
+    <string name="alarm_body_line">%1$s hat %2$s veröffentlicht</string>
+    <string name="test_model_name">Testmodell (fake, schlaf weiter)</string>
+    <string name="alarm_title">Flaggschiff-Modell veröffentlicht</string>
+    <string name="alarm_subtitle">%1$s\n\nDu wolltest dafür geweckt werden. Weiterschlafen geht auch.</string>
+    <string name="alarm_stop">Verstanden, weiter schlafen</string>
+    <string name="alarm_snooze">In 10 Minuten wieder wecken</string>
+    <string name="result_failed">Prüfung fehlgeschlagen (%1$s). Erst schlafen, später erneut versuchen.</string>
+    <string name="result_baseline">Basislinie gesetzt: %1$d vorhandene Modelle gemerkt — alte wecken dich nie. Schlaf gut heute Nacht.</string>
+    <string name="result_none">Keine neuen Modelle. Die KIs haben noch nichts ausgebrütet — schlaf weiter.</string>
+    <string name="result_alarm_rang">Flaggschiff — Wecker hat geklingelt, gemäß deiner rebellischen Option.</string>
+    <string name="result_immediate">Sofort benachrichtigt.</string>
+    <string name="result_notified">Benachrichtigt.</string>
+    <string name="result_queued">Ruhezeit — in die Morgens-Zusammenfassung um %1$d:00 gelegt.</string>
+    <string name="date_time_pattern">d. MMM HH:mm</string>
+    <plurals name="pending_in_digest">
+        <item quantity="one">%1$d neues Modell wartet in der Morgens-Zusammenfassung, Zustellung um %2$d:00.</item>
+        <item quantity="other">%1$d neue Modelle warten in der Morgens-Zusammenfassung, Zustellung um %2$d:00.</item>
+    </plurals>
+    <plurals name="notif_many_title">
+        <item quantity="one">%1$d neues Modell</item>
+        <item quantity="other">%1$d neue Modelle</item>
+    </plurals>
+    <plurals name="digest_many_title">
+        <item quantity="one">Morgens-Zusammenfassung: %1$d neues Modell</item>
+        <item quantity="other">Morgens-Zusammenfassung: %1$d neue Modelle</item>
+    </plurals>
+    <plurals name="more_models">
+        <item quantity="one">…und %1$d weiteres</item>
+        <item quantity="other">…und %1$d weitere</item>
+    </plurals>
+    <plurals name="result_found">
+        <item quantity="one">%1$d neues Modell gefunden.</item>
+        <item quantity="other">%1$d neue Modelle gefunden.</item>
+    </plurals>
+</resources>

@@ -39,7 +39,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * 大睡哨兵 (While You Slept)
+ * 大睡哨兵 (Sleep Is All You Need)
  * AI 负责卷，人负责睡。新模型发布时提醒你——但默认绝不在你睡觉时吵你。
  */
 public class MainActivity extends Activity {
@@ -90,28 +90,28 @@ public class MainActivity extends Activity {
         root.setPadding(dp(20), dp(28), dp(20), dp(36));
         scroll.addView(root);
 
-        TextView title = text("大睡哨兵", 30, ACCENT, true);
+        TextView title = text(getString(R.string.app_name), 30, ACCENT, true);
         root.addView(title);
-        TextView slogan = text("AI 负责卷，人负责睡。\n新模型发布时我替你盯着，默认绝不在你睡觉时吵你。",
+        TextView slogan = text(getString(R.string.slogan),
                 15, MUTED, false);
         slogan.setPadding(0, dp(8), 0, dp(4));
         root.addView(slogan);
 
         // Status card
         LinearLayout statusCard = card(root);
-        statusCard.addView(text("守夜状态", 17, TEAL, true));
+        statusCard.addView(text(getString(R.string.status_title), 17, TEAL, true));
         statusView = text("", 14, TEXT, false);
         statusView.setPadding(0, dp(8), 0, 0);
         statusCard.addView(statusView);
 
         // Vendors
         LinearLayout vendorCard = card(root);
-        vendorCard.addView(text("关注哪些厂商的模型", 17, TEAL, true));
-        vendorCard.addView(hint("只盯你勾选的厂商，其它厂商卷成什么样都与你无关。"));
+        vendorCard.addView(text(getString(R.string.vendors_title), 17, TEAL, true));
+        vendorCard.addView(hint(getString(R.string.vendors_hint)));
         Set<String> selected = store.selectedVendors();
         for (Vendors.Vendor v : Vendors.ALL) {
             CheckBox cb = new CheckBox(this);
-            cb.setText(v.label);
+            cb.setText(Labels.vendorLabel(this, v));
             cb.setTextColor(TEXT);
             cb.setTextSize(16);
             cb.setTag(v.key);
@@ -123,27 +123,27 @@ public class MainActivity extends Activity {
 
         // Mode
         LinearLayout modeCard = card(root);
-        modeCard.addView(text("提醒方式", 17, TEAL, true));
+        modeCard.addView(text(getString(R.string.mode_title), 17, TEAL, true));
         modeGroup = new RadioGroup(this);
         modeGroup.setOrientation(RadioGroup.VERTICAL);
         modeGroup.addView(radio(Logic.MODE_DIGEST,
-                "睡醒汇总（大睡理论默认）",
-                "静默时段内发现的新模型先存起来，醒来时一条简报汇总。白天发现则直接通知。"));
+                getString(R.string.mode_digest_title),
+                getString(R.string.mode_digest_desc)));
         modeGroup.addView(radio(Logic.MODE_IMMEDIATE,
-                "立即通知",
-                "发现就通知，包括半夜。只是通知，不响闹钟。"));
+                getString(R.string.mode_immediate_title),
+                getString(R.string.mode_immediate_desc)));
         modeGroup.addView(radio(Logic.MODE_ALARM,
-                "旗舰闹钟叫醒（叛逆选项）",
-                "只有旗舰级模型（Opus / Ultra / Pro / Max 等）才响全屏闹钟叫醒你；普通新模型仍走睡醒汇总。"));
+                getString(R.string.mode_alarm_title),
+                getString(R.string.mode_alarm_desc)));
         modeGroup.check(store.mode());
         modeCard.addView(modeGroup);
 
         // Quiet hours
         LinearLayout quietCard = card(root);
-        quietCard.addView(text("静默时段", 17, TEAL, true));
-        quietCard.addView(hint("这段时间里不发通知，简报在结束时送达。闹钟模式的旗舰模型除外。"));
+        quietCard.addView(text(getString(R.string.quiet_title), 17, TEAL, true));
+        quietCard.addView(hint(getString(R.string.quiet_hint)));
         quietSwitch = new Switch(this);
-        quietSwitch.setText("开启静默时段");
+        quietSwitch.setText(R.string.quiet_enable);
         quietSwitch.setTextColor(TEXT);
         quietSwitch.setTextSize(16);
         quietSwitch.setChecked(store.quietEnabled());
@@ -152,53 +152,52 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(0, dp(12), 0, 0);
-        row.addView(label("从 "));
+        row.addView(label(getString(R.string.quiet_from)));
         quietStartSpinner = hourSpinner(store.quietStart());
         row.addView(quietStartSpinner);
-        row.addView(label("  到次日 "));
+        row.addView(label(getString(R.string.quiet_until)));
         quietEndSpinner = hourSpinner(store.quietEnd());
         row.addView(quietEndSpinner);
         quietCard.addView(row);
 
         // Actions
-        Button save = primaryButton("保存并开始守夜");
+        Button save = primaryButton(getString(R.string.btn_save));
         save.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { saveAndStart(); }
         });
         root.addView(save, topMargin(dp(22)));
 
-        checkButton = secondaryButton("立即检查一次");
+        checkButton = secondaryButton(getString(R.string.btn_check_now));
         checkButton.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { runCheck(); }
         });
         root.addView(checkButton, topMargin(dp(12)));
 
-        Button test = secondaryButton("发一条测试通知");
+        Button test = secondaryButton(getString(R.string.btn_test_notif));
         test.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 requestNotificationPermission();
                 Notifier.testNotification(MainActivity.this);
-                toast("测试通知已发送。假的，继续睡。");
+                toast(getString(R.string.toast_test_sent));
             }
         });
         root.addView(test, topMargin(dp(12)));
 
-        Button battery = secondaryButton("允许后台运行（电池优化白名单）");
+        Button battery = secondaryButton(getString(R.string.btn_battery));
         battery.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestBatteryWhitelist(); }
         });
         root.addView(battery, topMargin(dp(12)));
-        root.addView(hint("部分国产 ROM 会杀后台。加白名单后，每 6 小时一次的检查和清晨简报才靠得住。"));
+        root.addView(hint(getString(R.string.battery_hint)));
 
         // History
         LinearLayout historyCard = card(root);
-        historyCard.addView(text("最近发现的新模型", 17, TEAL, true));
+        historyCard.addView(text(getString(R.string.history_title), 17, TEAL, true));
         historyView = text("", 14, TEXT, false);
         historyView.setPadding(0, dp(8), 0, 0);
         historyCard.addView(historyView);
 
-        TextView footer = hint("数据源：OpenRouter 公开模型目录 + 官方博客 RSS。"
-                + "目录上架时间可能晚于官方发布瞬间；首次运行只建立基线，不为已有模型发通知。");
+        TextView footer = hint(getString(R.string.footer_data_source));
         footer.setPadding(0, dp(18), 0, 0);
         root.addView(footer);
 
@@ -299,7 +298,7 @@ public class MainActivity extends Activity {
             if (cb.isChecked()) vendors.add((String) cb.getTag());
         }
         if (vendors.isEmpty()) {
-            toast("至少勾选一家厂商，不然我守个寂寞。");
+            toast(getString(R.string.toast_pick_vendor));
             return;
         }
         int mode = modeGroup.getCheckedRadioButtonId();
@@ -309,7 +308,7 @@ public class MainActivity extends Activity {
         requestNotificationPermission();
         if (mode == Logic.MODE_ALARM) requestExactAlarmPermission();
         Scheduler.scheduleAll(this);
-        toast("已开始守夜。你睡你的，AI 卷它的。");
+        toast(getString(R.string.toast_started));
         runCheck(); // establishes baseline on first run, otherwise checks right away
     }
 
@@ -324,14 +323,14 @@ public class MainActivity extends Activity {
             Scheduler.scheduleAll(this);
         }
         checkButton.setEnabled(false);
-        checkButton.setText("正在替你盯着……");
+        checkButton.setText(R.string.btn_checking);
         new Thread(new Runnable() {
             @Override public void run() {
                 final String result = ModelChecker.check(MainActivity.this);
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         checkButton.setEnabled(true);
-                        checkButton.setText("立即检查一次");
+                        checkButton.setText(R.string.btn_check_now);
                         toast(result);
                         refreshStatus();
                     }
@@ -356,7 +355,7 @@ public class MainActivity extends Activity {
                     Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
                             Uri.parse("package:" + getPackageName()));
                     startActivity(i);
-                    toast("闹钟模式需要“精确闹钟”权限，麻烦在设置里打开。");
+                    toast(getString(R.string.toast_exact_alarm));
                 } catch (Exception ignored) { }
             }
         }
@@ -365,7 +364,7 @@ public class MainActivity extends Activity {
     private void requestBatteryWhitelist() {
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         if (pm != null && pm.isIgnoringBatteryOptimizations(getPackageName())) {
-            toast("已经在白名单里了，后台守夜无忧。");
+            toast(getString(R.string.toast_battery_done));
             return;
         }
         try {
@@ -382,34 +381,40 @@ public class MainActivity extends Activity {
     private void refreshStatus() {
         if (statusView == null) return;
         StringBuilder sb = new StringBuilder();
-        sb.append(store.configured() ? "守夜中：每约 6 小时检查一次。" : "还没开始守夜，选好厂商点保存。");
+        sb.append(getString(store.configured()
+                ? R.string.status_watching : R.string.status_not_started));
         if (store.lastCheck() > 0) {
-            sb.append("\n上次检查：")
-                    .append(new SimpleDateFormat("MM-dd HH:mm", Locale.ROOT)
-                            .format(new Date(store.lastCheck())));
+            sb.append("\n").append(getString(R.string.status_last_check,
+                    new SimpleDateFormat(getString(R.string.date_time_pattern),
+                            Locale.getDefault()).format(new Date(store.lastCheck()))));
         }
-        sb.append("\n").append(store.lastResult());
+        JSONArray segments = store.lastResultSegments();
+        String legacy = store.lastResult();
+        sb.append("\n").append(segments.length() > 0
+                ? ResultText.render(this, segments)
+                : legacy.length() > 0 ? legacy : getString(R.string.status_never_checked));
         int pending = store.pending().length();
         if (pending > 0) {
-            sb.append("\n睡醒简报里攒着 ").append(pending).append(" 个新模型，")
-                    .append(store.quietEnd()).append(":00 送达。");
+            sb.append("\n").append(getResources().getQuantityString(
+                    R.plurals.pending_in_digest, pending, pending, store.quietEnd()));
         }
         statusView.setText(sb.toString());
 
         JSONArray h = store.history();
         if (h.length() == 0) {
-            historyView.setText("暂时没有。AI 还没卷出新东西，你安心睡。");
+            historyView.setText(R.string.history_empty);
             return;
         }
         StringBuilder hb = new StringBuilder();
-        SimpleDateFormat fmt = new SimpleDateFormat("MM-dd HH:mm", Locale.ROOT);
+        SimpleDateFormat fmt = new SimpleDateFormat(
+                getString(R.string.date_time_pattern), Locale.getDefault());
         try {
             for (int i = h.length() - 1; i >= 0; i--) {
                 JSONObject o = h.getJSONObject(i);
                 hb.append("· ").append(fmt.format(new Date(o.optLong("t")))).append("  ")
-                        .append(Vendors.labelForKey(o.optString("vendor"))).append(" ")
+                        .append(Labels.vendorLabel(this, o.optString("vendor"))).append(" ")
                         .append(o.optString("name"));
-                if (o.optBoolean("flagship")) hb.append("  [旗舰]");
+                if (o.optBoolean("flagship")) hb.append("  ").append(getString(R.string.flagship_badge));
                 if (i > 0) hb.append("\n");
             }
         } catch (JSONException ignored) { }

@@ -16,7 +16,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         JSONObject o = new JSONObject();
         try {
             o.put("vendor", "");
-            o.put("name", body == null ? "旗舰模型发布" : body);
+            o.put("name", body == null ? context.getString(R.string.alarm_title) : body);
         } catch (Exception ignored) { }
         a.put(o);
         Notifier.ringAlarm(context, a);

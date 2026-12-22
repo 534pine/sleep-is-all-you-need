@@ -25,12 +25,14 @@ public final class Notifier {
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         NotificationChannel digest = new NotificationChannel(
-                CH_DIGEST, "睡醒简报", NotificationManager.IMPORTANCE_DEFAULT);
-        digest.setDescription("新模型发布汇总。AI 负责卷，人负责睡。");
+                CH_DIGEST, ctx.getString(R.string.channel_digest_name),
+                NotificationManager.IMPORTANCE_DEFAULT);
+        digest.setDescription(ctx.getString(R.string.channel_digest_desc));
         nm.createNotificationChannel(digest);
         NotificationChannel alarm = new NotificationChannel(
-                CH_ALARM, "旗舰闹钟", NotificationManager.IMPORTANCE_HIGH);
-        alarm.setDescription("只有你主动开启时，旗舰模型才会叫醒你。");
+                CH_ALARM, ctx.getString(R.string.channel_alarm_name),
+                NotificationManager.IMPORTANCE_HIGH);
+        alarm.setDescription(ctx.getString(R.string.channel_alarm_desc));
         nm.createNotificationChannel(alarm);
     }
 
@@ -43,22 +45,27 @@ public final class Notifier {
         try {
             if (items.length() == 1) {
                 JSONObject o = items.getJSONObject(0);
-                title = Vendors.labelForKey(o.optString("vendor")) + " 发了新模型";
-                body.append("你睡的这段时间，")
-                        .append(Vendors.labelForKey(o.optString("vendor")))
-                        .append(" 发了 ").append(o.optString("name"))
-                        .append("。AI 卷完了，醒了再看。");
+                String vendor = Labels.vendorLabel(ctx, o.optString("vendor"));
+                title = ctx.getString(R.string.notif_single_title, vendor);
+                body.append(ctx.getString(R.string.notif_single_body,
+                        vendor, o.optString("name")));
             } else {
-                title = morningDigest ? "睡醒简报：有 " + items.length() + " 个新模型"
-                                      : "有 " + items.length() + " 个新模型";
-                body.append("你睡的这段时间，AI 们卷出了这些：");
+                title = ctx.getResources().getQuantityString(
+                        morningDigest ? R.plurals.digest_many_title
+                                      : R.plurals.notif_many_title,
+                        items.length(), items.length());
+                body.append(ctx.getString(R.string.notif_many_intro));
                 for (int i = 0; i < items.length() && i < 6; i++) {
                     JSONObject o = items.getJSONObject(i);
-                    body.append("\n· ").append(Vendors.labelForKey(o.optString("vendor")))
+                    body.append("\n· ").append(Labels.vendorLabel(ctx, o.optString("vendor")))
                             .append(" ").append(o.optString("name"));
                 }
-                if (items.length() > 6) body.append("\n· ……还有 ").append(items.length() - 6).append(" 个");
-                body.append("\n不急，醒了再看。");
+                if (items.length() > 6) {
+                    int more = items.length() - 6;
+                    body.append("\n· ").append(ctx.getResources()
+                            .getQuantityString(R.plurals.more_models, more, more));
+                }
+                body.append("\n").append(ctx.getString(R.string.notif_many_outro));
             }
         } catch (JSONException e) {
             return;
@@ -87,8 +94,13 @@ public final class Notifier {
             for (int i = 0; i < flagshipItems.length(); i++) {
                 JSONObject o = flagshipItems.getJSONObject(i);
                 if (i > 0) body.append("\n");
-                body.append(Vendors.labelForKey(o.optString("vendor")))
-                        .append(" 发了 ").append(o.optString("name"));
+                String vendorKey = o.optString("vendor");
+                if (vendorKey.length() == 0) {
+                    body.append(o.optString("name")); // snoozed alarm: body already composed
+                } else {
+                    body.append(ctx.getString(R.string.alarm_body_line,
+                            Labels.vendorLabel(ctx, vendorKey), o.optString("name")));
+                }
             }
         } catch (JSONException ignored) { }
 
@@ -100,7 +112,7 @@ public final class Notifier {
 
         Notification n = new Notification.Builder(ctx, CH_ALARM)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("旗舰模型发布（是你让我叫醒你的）")
+                .setContentTitle(ctx.getString(R.string.alarm_notif_title))
                 .setContentText(body.toString())
                 .setStyle(new Notification.BigTextStyle().bigText(body.toString()))
                 .setCategory(Notification.CATEGORY_ALARM)
@@ -117,7 +129,7 @@ public final class Notifier {
 
     public static void testNotification(Context ctx) {
         JSONArray a = new JSONArray();
-        a.put(Store.item("openai", "测试模型（假的，继续睡）", "test", false));
+        a.put(Store.item("openai", ctx.getString(R.string.test_model_name), "test", false));
         notifyBatch(ctx, a, false);
     }
 }

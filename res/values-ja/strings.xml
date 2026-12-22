@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">睡眠センチネル</string>
+    <string name="slogan">AIが頑張る。あなたは寝る。\n新しいモデルが出たら見張っておきます。基本、寝ている間は起こしません。</string>
+    <string name="status_title">見張り状況</string>
+    <string name="status_watching">見張り中：約6時間ごとにチェックします。</string>
+    <string name="status_not_started">まだ見張りを始めていません。ベンダーを選んで保存してください。</string>
+    <string name="status_last_check">前回のチェック：%1$s</string>
+    <string name="status_never_checked">まだチェックしていません。まず寝ましょう。</string>
+    <string name="vendors_title">見張るベンダー</string>
+    <string name="vendors_hint">チェックしたベンダーだけ見張ります。他が何をしていようと関係ありません。</string>
+    <string name="vendor_openai">OpenAI</string>
+    <string name="vendor_anthropic">Anthropic</string>
+    <string name="vendor_google">Google</string>
+    <string name="vendor_meta">Meta</string>
+    <string name="vendor_xai">xAI</string>
+    <string name="vendor_deepseek">DeepSeek</string>
+    <string name="vendor_qwen">Alibaba Qwen</string>
+    <string name="vendor_moonshot">Moonshot Kimi</string>
+    <string name="vendor_zhipu">Zhipu</string>
+    <string name="vendor_mistral">Mistral</string>
+    <string name="vendor_bytedance">ByteDance</string>
+    <string name="vendor_minimax">MiniMax</string>
+    <string name="vendor_cohere">Cohere</string>
+    <string name="vendor_nvidia">NVIDIA</string>
+    <string name="vendor_microsoft">Microsoft</string>
+    <string name="mode_title">通知の方法</string>
+    <string name="mode_digest_title">起床後まとめ（睡眠優先のデフォルト）</string>
+    <string name="mode_digest_desc">静かな時間帯に見つけた新モデルは貯めておき、起きたときにまとめてお知らせ。昼間ならすぐ通知します。</string>
+    <string name="mode_immediate_title">すぐ通知</string>
+    <string name="mode_immediate_desc">見つけたらすぐ通知、深夜でも。通知だけで、アラームは鳴りません。</string>
+    <string name="mode_alarm_title">旗艦アラーム（反逆オプション）</string>
+    <string name="mode_alarm_desc">旗艦級モデル（Opus / Ultra / Pro / Max など）だけ全画面アラームで起こします。普通の新モデルは朝のまとめへ。</string>
+    <string name="quiet_title">静かな時間帯</string>
+    <string name="quiet_hint">この間は通知しません。まとめは終了時に届きます。アラームモードの旗艦モデルは例外です。</string>
+    <string name="quiet_enable">静かな時間帯を有効化</string>
+    <string name="quiet_from">"開始 "</string>
+    <string name="quiet_until">"  翌日まで "</string>
+    <string name="btn_save">保存して見張り開始</string>
+    <string name="btn_check_now">今すぐチェック</string>
+    <string name="btn_checking">見張っています…</string>
+    <string name="btn_test_notif">テスト通知を送る</string>
+    <string name="btn_battery">バックグラウンド実行を許可（電池の最適化から除外）</string>
+    <string name="battery_hint">一部のROMはバックグラウンドアプリを容赦なく終了します。除外設定で6時間ごとのチェックと朝のまとめが安定します。</string>
+    <string name="history_title">最近見つけた新モデル</string>
+    <string name="history_empty">まだありません。AIはまだ何も生み出していません。安心して寝てください。</string>
+    <string name="flagship_badge">[旗艦]</string>
+    <string name="footer_data_source">データ：OpenRouterの公開モデルカタログ＋公式ブログRSS。掲載は実際の発表より遅れることがあります。初回はベースライン作成のみで、既存モデルでは通知しません。</string>
+    <string name="toast_test_sent">テスト通知を送りました。偽物です、寝続けてください。</string>
+    <string name="toast_pick_vendor">少なくとも1社チェックしてください。でないと何も見張れません。</string>
+    <string name="toast_started">見張り開始。あなたは寝て、AIは頑張ります。</string>
+    <string name="toast_exact_alarm">アラームモードには正確なアラーム権限が必要です。設定で有効にしてください。</string>
+    <string name="toast_battery_done">すでに除外設定済みです。見張りは安心です。</string>
+    <string name="channel_digest_name">朝のまとめ</string>
+    <string name="channel_digest_desc">新モデルのまとめ。AIが頑張る、あなたは寝る。</string>
+    <string name="channel_alarm_name">旗艦アラーム</string>
+    <string name="channel_alarm_desc">自分で有効にした場合のみ、旗艦モデルで起こします。</string>
+    <string name="notif_single_title">%1$s が新モデルを発表</string>
+    <string name="notif_single_body">寝ている間に %1$s が %2$s を発表しました。頑張りは終わり、起きてから見てください。</string>
+    <string name="notif_many_intro">寝ている間にAIたちが生み出したもの：</string>
+    <string name="notif_many_outro">急がなくて大丈夫。起きてから見てください。</string>
+    <string name="alarm_notif_title">旗艦モデル発表（起こしてと言ったのはあなたです）</string>
+    <string name="alarm_body_line">%1$s が %2$s を発表</string>
+    <string name="test_model_name">テストモデル（偽物、寝続けて）</string>
+    <string name="alarm_title">旗艦モデル発表</string>
+    <string name="alarm_subtitle">%1$s\n\n起こしてと言ったのはあなたです。見終わったら寝直してもOK。</string>
+    <string name="alarm_stop">わかった、寝直す</string>
+    <string name="alarm_snooze">10分後にもう一度起こして</string>
+    <string name="result_failed">チェック失敗（%1$s）。まず寝て、後で再試行します。</string>
+    <string name="result_baseline">ベースライン完了：既存の %1$d モデルを覚えました。古いモデルで起こすことはありません。今夜は安心して寝てください。</string>
+    <string name="result_none">新モデルはありません。AIはまだ何も生み出していません。寝続けてください。</string>
+    <string name="result_alarm_rang">旗艦級です。反逆オプションどおりアラームを鳴らしました。</string>
+    <string name="result_immediate">すぐに通知しました。</string>
+    <string name="result_notified">通知しました。</string>
+    <string name="result_queued">静かな時間帯なので、朝 %1$d:00 のまとめに入れました。</string>
+    <string name="date_time_pattern">M月d日 HH:mm</string>
+    <plurals name="pending_in_digest">
+        <item quantity="other">朝のまとめに新モデルが %1$d 件、%2$d:00 にお届けします。</item>
+    </plurals>
+    <plurals name="notif_many_title">
+        <item quantity="other">新モデルが %1$d 件</item>
+    </plurals>
+    <plurals name="digest_many_title">
+        <item quantity="other">朝のまとめ：新モデル %1$d 件</item>
+    </plurals>
+    <plurals name="more_models">
+        <item quantity="other">…他に %1$d 件</item>
+    </plurals>
+    <plurals name="result_found">
+        <item quantity="other">新モデルを %1$d 件見つけました。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Centinela del Sueño</string>
+    <string name="slogan">La IA se esfuerza. Tú duermes.\nVigilo los nuevos modelos y, por defecto, nunca te despierto por ellos.</string>
+    <string name="status_title">Guardia nocturna</string>
+    <string name="status_watching">De guardia: reviso cada 6 horas aproximadamente.</string>
+    <string name="status_not_started">Aún no estoy de guardia. Elige tus proveedores y guarda.</string>
+    <string name="status_last_check">Última revisión: %1$s</string>
+    <string name="status_never_checked">Aún no he revisado nada. Duerme primero.</string>
+    <string name="vendors_title">Proveedores a vigilar</string>
+    <string name="vendors_hint">Solo vigilo los proveedores que marques. Lo que hagan los demás no es asunto tuyo.</string>
+    <string name="vendor_openai">OpenAI</string>
+    <string name="vendor_anthropic">Anthropic</string>
+    <string name="vendor_google">Google</string>
+    <string name="vendor_meta">Meta</string>
+    <string name="vendor_xai">xAI</string>
+    <string name="vendor_deepseek">DeepSeek</string>
+    <string name="vendor_qwen">Alibaba Qwen</string>
+    <string name="vendor_moonshot">Moonshot Kimi</string>
+    <string name="vendor_zhipu">Zhipu</string>
+    <string name="vendor_mistral">Mistral</string>
+    <string name="vendor_bytedance">ByteDance</string>
+    <string name="vendor_minimax">MiniMax</string>
+    <string name="vendor_cohere">Cohere</string>
+    <string name="vendor_nvidia">NVIDIA</string>
+    <string name="vendor_microsoft">Microsoft</string>
+    <string name="mode_title">Cómo avisarte</string>
+    <string name="mode_digest_title">Resumen al despertar (el modo de dormir primero)</string>
+    <string name="mode_digest_desc">Los modelos nuevos hallados en horas de silencio se guardan y llegan en un solo resumen al despertar. De día, aviso al momento.</string>
+    <string name="mode_immediate_title">Avisar de inmediato</string>
+    <string name="mode_immediate_desc">Aviso en cuanto salga algo, incluso de madrugada. Solo notificación, sin alarma.</string>
+    <string name="mode_alarm_title">Alarma para modelos insignia (la opción rebelde)</string>
+    <string name="mode_alarm_desc">Solo los modelos insignia (Opus / Ultra / Pro / Max…) suenan con alarma a pantalla completa. Los demás van al resumen de la mañana.</string>
+    <string name="quiet_title">Horas de silencio</string>
+    <string name="quiet_hint">Sin notificaciones en este horario; el resumen llega al terminar. Los insignia en modo alarma son la excepción.</string>
+    <string name="quiet_enable">Activar horas de silencio</string>
+    <string name="quiet_from">"Desde "</string>
+    <string name="quiet_until">"  hasta el día siguiente "</string>
+    <string name="btn_save">Guardar y empezar la guardia</string>
+    <string name="btn_check_now">Revisar ahora</string>
+    <string name="btn_checking">Vigilando por ti…</string>
+    <string name="btn_test_notif">Enviar una notificación de prueba</string>
+    <string name="btn_battery">Permitir ejecución en segundo plano (lista blanca de batería)</string>
+    <string name="battery_hint">Algunas ROM matan las apps en segundo plano sin piedad. La lista blanca hace fiables las revisiones cada 6 horas y el resumen matutino.</string>
+    <string name="history_title">Modelos recientes</string>
+    <string name="history_empty">Nada todavía. Las IA aún no han sacado nada nuevo: duerme tranquilo.</string>
+    <string name="flagship_badge">[insignia]</string>
+    <string name="footer_data_source">Datos: el catálogo público de OpenRouter + RSS de blogs oficiales. El catálogo puede ir por detrás del lanzamiento real; la primera vez solo creo una base y nunca aviso de modelos existentes.</string>
+    <string name="toast_test_sent">Notificación de prueba enviada. Es falsa: sigue durmiendo.</string>
+    <string name="toast_pick_vendor">Marca al menos un proveedor, o no vigilaré nada.</string>
+    <string name="toast_started">Guardia iniciada. Tú duermes, las IA se esfuerzan.</string>
+    <string name="toast_exact_alarm">El modo alarma necesita el permiso de alarmas exactas: actívalo en Ajustes.</string>
+    <string name="toast_battery_done">Ya está en la lista blanca. La guardia nocturna está a salvo.</string>
+    <string name="channel_digest_name">Resumen al despertar</string>
+    <string name="channel_digest_desc">Resumen de nuevos modelos. La IA se esfuerza, tú duermes.</string>
+    <string name="channel_alarm_name">Alarma de modelos insignia</string>
+    <string name="channel_alarm_desc">Solo te despierta por modelos insignia, y solo si lo activaste.</string>
+    <string name="notif_single_title">%1$s lanzó un modelo nuevo</string>
+    <string name="notif_single_body">Mientras dormías, %1$s lanzó %2$s. El esfuerzo terminó: míralo al despertar.</string>
+    <string name="notif_many_intro">Mientras dormías, las IA sacaron esto:</string>
+    <string name="notif_many_outro">Sin prisa: míralo al despertar.</string>
+    <string name="alarm_notif_title">Modelo insignia lanzado (pediste que te despertara)</string>
+    <string name="alarm_body_line">%1$s lanzó %2$s</string>
+    <string name="test_model_name">Modelo de prueba (falso, sigue durmiendo)</string>
+    <string name="alarm_title">Modelo insignia lanzado</string>
+    <string name="alarm_subtitle">%1$s\n\nPediste que te despertara. Volver a dormir también vale.</string>
+    <string name="alarm_stop">Entendido, a dormir</string>
+    <string name="alarm_snooze">Despiértame en 10 minutos</string>
+    <string name="result_failed">La revisión falló (%1$s). Duerme primero, reintento luego.</string>
+    <string name="result_baseline">Base establecida: memoricé %1$d modelos existentes; los viejos nunca te despertarán. Duerme bien esta noche.</string>
+    <string name="result_none">Sin modelos nuevos. Las IA aún no han sacado nada: sigue durmiendo.</string>
+    <string name="result_alarm_rang">Es insignia: sonó la alarma, según tu opción rebelde.</string>
+    <string name="result_immediate">Avisado de inmediato.</string>
+    <string name="result_notified">Avisado.</string>
+    <string name="result_queued">Es hora de silencio: quedó en el resumen de las %1$d:00.</string>
+    <string name="date_time_pattern">d MMM HH:mm</string>
+    <plurals name="pending_in_digest">
+        <item quantity="one">%1$d modelo nuevo esperando en el resumen, llega a las %2$d:00.</item>
+        <item quantity="other">%1$d modelos nuevos esperando en el resumen, llegan a las %2$d:00.</item>
+    </plurals>
+    <plurals name="notif_many_title">
+        <item quantity="one">%1$d modelo nuevo</item>
+        <item quantity="other">%1$d modelos nuevos</item>
+    </plurals>
+    <plurals name="digest_many_title">
+        <item quantity="one">Resumen al despertar: %1$d modelo nuevo</item>
+        <item quantity="other">Resumen al despertar: %1$d modelos nuevos</item>
+    </plurals>
+    <plurals name="more_models">
+        <item quantity="one">…y %1$d más</item>
+        <item quantity="other">…y %1$d más</item>
+    </plurals>
+    <plurals name="result_found">
+        <item quantity="one">Encontré %1$d modelo nuevo.</item>
+        <item quantity="other">Encontré %1$d modelos nuevos.</item>
+    </plurals>
+</resources>

@@ -29,7 +29,7 @@ public class AlarmActivity extends Activity {
                 | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
                 | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
         body = getIntent().getStringExtra("body");
-        if (body == null) body = "旗舰模型发布";
+        if (body == null) body = getString(R.string.alarm_title);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -38,14 +38,14 @@ public class AlarmActivity extends Activity {
         root.setBackgroundColor(Color.parseColor("#0B1026"));
 
         TextView moon = new TextView(this);
-        moon.setText("旗舰模型发布");
+        moon.setText(R.string.alarm_title);
         moon.setTextSize(30);
         moon.setTextColor(Color.parseColor("#FFD166"));
         moon.setGravity(Gravity.CENTER);
         root.addView(moon);
 
         TextView sub = new TextView(this);
-        sub.setText(body + "\n\n是你让我叫醒你的。看完继续睡也行。");
+        sub.setText(getString(R.string.alarm_subtitle, body));
         sub.setTextSize(17);
         sub.setTextColor(Color.parseColor("#E8EAF6"));
         sub.setGravity(Gravity.CENTER);
@@ -53,7 +53,7 @@ public class AlarmActivity extends Activity {
         root.addView(sub);
 
         Button stop = new Button(this);
-        stop.setText("知道了，继续睡");
+        stop.setText(R.string.alarm_stop);
         stop.setTextSize(18);
         stop.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { stopAll(); finish(); }
@@ -61,7 +61,7 @@ public class AlarmActivity extends Activity {
         root.addView(stop);
 
         Button snooze = new Button(this);
-        snooze.setText("10 分钟后再叫我");
+        snooze.setText(R.string.alarm_snooze);
         snooze.setTextSize(16);
         snooze.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

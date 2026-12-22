@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">수면 센티넬</string>
+    <string name="slogan">AI는 열심히 일하고, 당신은 자세요.\n새 모델이 나오면 지켜볼게요. 기본적으로 자는 동안 깨우지 않아요.</string>
+    <string name="status_title">밤샘 감시 상태</string>
+    <string name="status_watching">감시 중: 약 6시간마다 확인해요.</string>
+    <string name="status_not_started">아직 감시를 시작하지 않았어요. 업체를 고르고 저장하세요.</string>
+    <string name="status_last_check">마지막 확인: %1$s</string>
+    <string name="status_never_checked">아직 확인한 적 없어요. 일단 자고 보죠.</string>
+    <string name="vendors_title">감시할 업체</string>
+    <string name="vendors_hint">체크한 업체만 지켜봐요. 나머지가 뭘 하든 신경 쓸 필요 없어요.</string>
+    <string name="vendor_openai">OpenAI</string>
+    <string name="vendor_anthropic">Anthropic</string>
+    <string name="vendor_google">Google</string>
+    <string name="vendor_meta">Meta</string>
+    <string name="vendor_xai">xAI</string>
+    <string name="vendor_deepseek">DeepSeek</string>
+    <string name="vendor_qwen">Alibaba Qwen</string>
+    <string name="vendor_moonshot">Moonshot Kimi</string>
+    <string name="vendor_zhipu">Zhipu</string>
+    <string name="vendor_mistral">Mistral</string>
+    <string name="vendor_bytedance">ByteDance</string>
+    <string name="vendor_minimax">MiniMax</string>
+    <string name="vendor_cohere">Cohere</string>
+    <string name="vendor_nvidia">NVIDIA</string>
+    <string name="vendor_microsoft">Microsoft</string>
+    <string name="mode_title">알림 방식</string>
+    <string name="mode_digest_title">기상 후 요약 (수면 우선 기본값)</string>
+    <string name="mode_digest_desc">조용한 시간에 찾은 새 모델은 모아 뒀다가 일어날 때 한 번에 알려요. 낮에 찾으면 바로 알려요.</string>
+    <string name="mode_immediate_title">즉시 알림</string>
+    <string name="mode_immediate_desc">찾으면 바로 알려요, 한밤중에도요. 알림만 가고 알람은 울리지 않아요.</string>
+    <string name="mode_alarm_title">플래그십 알람 (반항 옵션)</string>
+    <string name="mode_alarm_desc">플래그십급 모델(Opus / Ultra / Pro / Max 등)만 전체 화면 알람으로 깨워요. 일반 모델은 아침 요약으로 가요.</string>
+    <string name="quiet_title">조용한 시간</string>
+    <string name="quiet_hint">이 시간에는 알림을 보내지 않아요. 요약은 끝날 때 도착해요. 알람 모드의 플래그십은 예외예요.</string>
+    <string name="quiet_enable">조용한 시간 켜기</string>
+    <string name="quiet_from">"시작 "</string>
+    <string name="quiet_until">"  다음 날까지 "</string>
+    <string name="btn_save">저장하고 감시 시작</string>
+    <string name="btn_check_now">지금 확인하기</string>
+    <string name="btn_checking">지켜보는 중…</string>
+    <string name="btn_test_notif">테스트 알림 보내기</string>
+    <string name="btn_battery">백그라운드 실행 허용 (배터리 최적화 제외)</string>
+    <string name="battery_hint">일부 ROM은 백그라운드 앱을 가차 없이 종료해요. 제외해 두면 6시간 확인과 아침 요약이 안정적이에요.</string>
+    <string name="history_title">최근 발견한 새 모델</string>
+    <string name="history_empty">아직 없어요. AI가 아직 새 걸 내놓지 않았어요. 안심하고 자세요.</string>
+    <string name="flagship_badge">[플래그십]</string>
+    <string name="footer_data_source">데이터: OpenRouter 공개 모델 카탈로그 + 공식 블로그 RSS. 카탈로그 등록은 실제 출시보다 늦을 수 있어요. 첫 실행은 기준선만 만들고 기존 모델로는 알리지 않아요.</string>
+    <string name="toast_test_sent">테스트 알림을 보냈어요. 가짜예요, 계속 자세요.</string>
+    <string name="toast_pick_vendor">최소 한 업체는 체크해 주세요. 안 그러면 지킬 게 없어요.</string>
+    <string name="toast_started">감시를 시작했어요. 당신은 자고, AI는 열심히 일해요.</string>
+    <string name="toast_exact_alarm">알람 모드에는 정확한 알람 권한이 필요해요. 설정에서 켜 주세요.</string>
+    <string name="toast_battery_done">이미 제외 목록에 있어요. 밤샘 감시 걱정 없어요.</string>
+    <string name="channel_digest_name">아침 요약</string>
+    <string name="channel_digest_desc">새 모델 요약. AI는 일하고 당신은 자세요.</string>
+    <string name="channel_alarm_name">플래그십 알람</string>
+    <string name="channel_alarm_desc">직접 켠 경우에만 플래그십 모델로 깨워요.</string>
+    <string name="notif_single_title">%1$s에서 새 모델 출시</string>
+    <string name="notif_single_body">자는 동안 %1$s에서 %2$s를 출시했어요. 열심히 일했으니 일어나서 보세요.</string>
+    <string name="notif_many_intro">자는 동안 AI들이 내놓은 것들:</string>
+    <string name="notif_many_outro">급하지 않아요. 일어나서 보세요.</string>
+    <string name="alarm_notif_title">플래그십 모델 출시 (깨워 달라고 하셨죠)</string>
+    <string name="alarm_body_line">%1$s에서 %2$s 출시</string>
+    <string name="test_model_name">테스트 모델 (가짜, 계속 자세요)</string>
+    <string name="alarm_title">플래그십 모델 출시</string>
+    <string name="alarm_subtitle">%1$s\n\n깨워 달라고 하셨죠. 보고 다시 자도 돼요.</string>
+    <string name="alarm_stop">알겠어요, 다시 잘게요</string>
+    <string name="alarm_snooze">10분 뒤에 다시 깨워줘</string>
+    <string name="result_failed">확인 실패(%1$s). 일단 자고 나중에 다시 시도할게요.</string>
+    <string name="result_baseline">기준선 완료: 기존 모델 %1$d개를 기억했어요. 옛 모델로 깨우지 않아요. 오늘 밤 안심하고 자세요.</string>
+    <string name="result_none">새 모델이 없어요. AI가 아직 새 걸 내놓지 않았어요. 계속 자세요.</string>
+    <string name="result_alarm_rang">플래그십급이에요. 반항 옵션대로 알람을 울렸어요.</string>
+    <string name="result_immediate">즉시 알렸어요.</string>
+    <string name="result_notified">알렸어요.</string>
+    <string name="result_queued">조용한 시간이라 아침 %1$d:00 요약에 넣었어요.</string>
+    <string name="date_time_pattern">M월 d일 HH:mm</string>
+    <plurals name="pending_in_digest">
+        <item quantity="other">아침 요약에 새 모델 %1$d개가 모여 있어요. %2$d:00에 도착해요.</item>
+    </plurals>
+    <plurals name="notif_many_title">
+        <item quantity="other">새 모델 %1$d개</item>
+    </plurals>
+    <plurals name="digest_many_title">
+        <item quantity="other">아침 요약: 새 모델 %1$d개</item>
+    </plurals>
+    <plurals name="more_models">
+        <item quantity="other">…외 %1$d개</item>
+    </plurals>
+    <plurals name="result_found">
+        <item quantity="other">새 모델 %1$d개를 찾았어요.</item>
+    </plurals>
+</resources>

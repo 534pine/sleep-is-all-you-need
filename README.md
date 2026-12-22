@@ -1,14 +1,16 @@
-# While You Slept · 大睡哨兵
+# Sleep Is All You Need · 大睡哨兵
 
 **AI 负责卷，人负责睡。**
 
-> *While You Slept* is a sleep-first Android app that watches for new AI model
+> *Sleep Is All You Need* (formerly *While You Slept*) is a sleep-first Android app that watches for new AI model
 > releases from the vendors you choose — and, by default, never wakes you up
 > for them. Overnight releases are bundled into one morning digest. An alarm
 > exists, but only if you opt in, and only for flagship models.
 
 一个 Android App：当你关注的厂商发布新模型时提醒你——但默认绝不在你睡觉时吵你。
 它替你守夜，你安心大睡；醒来时，一条简报告诉你昨夜 AI 们卷出了什么。
+
+仓库：https://github.com/534pine/sleep-is-all-you-need
 
 ## 大睡理论如何落地
 
@@ -36,6 +38,8 @@
 - 全屏闹钟界面：响铃 + 震动，可停止或 10 分钟后稍后再叫
 - 立即检查、测试通知、最近发现列表、守夜状态
 - 开机/更新后自动恢复后台任务；电池优化白名单入口
+- 多语言：简体中文 / 繁體中文 / English / 日本語 / 한국어 / Español / Français /
+  Deutsch 共 8 种，随系统语言自动切换（v1.1.0 起）；系统语言不在列表时回退英文
 
 ## 数据源与局限
 
@@ -100,12 +104,15 @@ src/com/pine/sleepfirst/
   ModelChecker.java    拉目录/RSS、diff、睡优先的投递决策
   Logic.java           纯逻辑：静默时段、旗舰判断（可桌面测试）
   Vendors.java         厂商与 OpenRouter 前缀映射
+  Labels.java          厂商显示名的本地化映射
+  ResultText.java      检查结果按当前系统语言渲染
   Store.java           SharedPreferences 持久化
   Notifier.java        简报通知与旗舰闹钟通知
   Scheduler.java       JobScheduler 周期检查 + 清晨简报闹钟
   CheckJobService.java / BootReceiver.java / DigestReceiver.java / AlarmReceiver.java
   AlarmActivity.java   全屏闹钟界面
 test/                  桌面逻辑自检
+res/values*/           8 种语言 strings.xml（默认 values/ 为英文回退）
 ```
 
 ## License

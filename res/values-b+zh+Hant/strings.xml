@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">大睡哨兵</string>
+    <string name="slogan">AI 負責卷，人負責睡。\n新模型發布時我替你盯著，預設絕不在你睡覺時吵你。</string>
+    <string name="status_title">守夜狀態</string>
+    <string name="status_watching">守夜中：每約 6 小時檢查一次。</string>
+    <string name="status_not_started">還沒開始守夜，選好廠商點儲存。</string>
+    <string name="status_last_check">上次檢查：%1$s</string>
+    <string name="status_never_checked">還沒檢查過，先睡一覺再說。</string>
+    <string name="vendors_title">關注哪些廠商的模型</string>
+    <string name="vendors_hint">只盯你勾選的廠商，其他廠商卷成什麼樣都與你無關。</string>
+    <string name="vendor_openai">OpenAI</string>
+    <string name="vendor_anthropic">Anthropic</string>
+    <string name="vendor_google">Google</string>
+    <string name="vendor_meta">Meta</string>
+    <string name="vendor_xai">xAI</string>
+    <string name="vendor_deepseek">DeepSeek</string>
+    <string name="vendor_qwen">阿里 Qwen</string>
+    <string name="vendor_moonshot">Moonshot Kimi</string>
+    <string name="vendor_zhipu">智譜</string>
+    <string name="vendor_mistral">Mistral</string>
+    <string name="vendor_bytedance">字節跳動</string>
+    <string name="vendor_minimax">MiniMax</string>
+    <string name="vendor_cohere">Cohere</string>
+    <string name="vendor_nvidia">NVIDIA</string>
+    <string name="vendor_microsoft">Microsoft</string>
+    <string name="mode_title">提醒方式</string>
+    <string name="mode_digest_title">睡醒彙總（大睡理論預設）</string>
+    <string name="mode_digest_desc">靜默時段內發現的新模型先存起來，醒來時一條簡報彙總。白天發現則直接通知。</string>
+    <string name="mode_immediate_title">立即通知</string>
+    <string name="mode_immediate_desc">發現就通知，包括半夜。只是通知，不響鬧鐘。</string>
+    <string name="mode_alarm_title">旗艦鬧鐘叫醒（叛逆選項）</string>
+    <string name="mode_alarm_desc">只有旗艦級模型（Opus / Ultra / Pro / Max 等）才響全螢幕鬧鐘叫醒你；普通新模型仍走睡醒彙總。</string>
+    <string name="quiet_title">靜默時段</string>
+    <string name="quiet_hint">這段時間裡不發通知，簡報在結束時送達。鬧鐘模式的旗艦模型除外。</string>
+    <string name="quiet_enable">開啟靜默時段</string>
+    <string name="quiet_from">"從 "</string>
+    <string name="quiet_until">"  到次日 "</string>
+    <string name="btn_save">儲存並開始守夜</string>
+    <string name="btn_check_now">立即檢查一次</string>
+    <string name="btn_checking">正在替你盯著……</string>
+    <string name="btn_test_notif">發一條測試通知</string>
+    <string name="btn_battery">允許背景執行（電池最佳化白名單）</string>
+    <string name="battery_hint">部分 ROM 會殺背景。加白名單後，每 6 小時一次的檢查和清晨簡報才靠得住。</string>
+    <string name="history_title">最近發現的新模型</string>
+    <string name="history_empty">暫時沒有。AI 還沒卷出新東西，你安心睡。</string>
+    <string name="flagship_badge">[旗艦]</string>
+    <string name="footer_data_source">資料來源：OpenRouter 公開模型目錄 + 官方部落格 RSS。目錄上架時間可能晚於官方發布瞬間；首次執行只建立基線，不為已有模型發通知。</string>
+    <string name="toast_test_sent">測試通知已發送。假的，繼續睡。</string>
+    <string name="toast_pick_vendor">至少勾選一家廠商，不然我守個寂寞。</string>
+    <string name="toast_started">已開始守夜。你睡你的，AI 卷它的。</string>
+    <string name="toast_exact_alarm">鬧鐘模式需要「精確鬧鐘」權限，麻煩在設定裡打開。</string>
+    <string name="toast_battery_done">已經在白名單裡了，背景守夜無憂。</string>
+    <string name="channel_digest_name">睡醒簡報</string>
+    <string name="channel_digest_desc">新模型發布彙總。AI 負責卷，人負責睡。</string>
+    <string name="channel_alarm_name">旗艦鬧鐘</string>
+    <string name="channel_alarm_desc">只有你主動開啟時，旗艦模型才會叫醒你。</string>
+    <string name="notif_single_title">%1$s 發了新模型</string>
+    <string name="notif_single_body">你睡的這段時間，%1$s 發了 %2$s。AI 卷完了，醒了再看。</string>
+    <string name="notif_many_intro">你睡的這段時間，AI 們卷出了這些：</string>
+    <string name="notif_many_outro">不急，醒了再看。</string>
+    <string name="alarm_notif_title">旗艦模型發布（是你讓我叫醒你的）</string>
+    <string name="alarm_body_line">%1$s 發了 %2$s</string>
+    <string name="test_model_name">測試模型（假的，繼續睡）</string>
+    <string name="alarm_title">旗艦模型發布</string>
+    <string name="alarm_subtitle">%1$s\n\n是你讓我叫醒你的。看完繼續睡也行。</string>
+    <string name="alarm_stop">知道了，繼續睡</string>
+    <string name="alarm_snooze">10 分鐘後再叫我</string>
+    <string name="result_failed">檢查失敗（%1$s），先睡，稍後再試。</string>
+    <string name="result_baseline">基線已建立：記住了目錄裡 %1$d 個已有模型，不會為舊模型吵你。今晚安心睡。</string>
+    <string name="result_none">沒有新模型。AI 還沒卷出新東西，繼續睡。</string>
+    <string name="result_alarm_rang">旗艦級，已按你的叛逆選項響鬧鐘。</string>
+    <string name="result_immediate">已立即通知。</string>
+    <string name="result_notified">已通知。</string>
+    <string name="result_queued">現在是靜默時段，已存入睡醒簡報，明早 %1$d:00 彙總。</string>
+    <string name="date_time_pattern">MM-dd HH:mm</string>
+    <plurals name="pending_in_digest">
+        <item quantity="other">睡醒簡報裡攢著 %1$d 個新模型，%2$d:00 送達。</item>
+    </plurals>
+    <plurals name="notif_many_title">
+        <item quantity="other">有 %1$d 個新模型</item>
+    </plurals>
+    <plurals name="digest_many_title">
+        <item quantity="other">睡醒簡報：有 %1$d 個新模型</item>
+    </plurals>
+    <plurals name="more_models">
+        <item quantity="other">……還有 %1$d 個</item>
+    </plurals>
+    <plurals name="result_found">
+        <item quantity="other">發現 %1$d 個新模型。</item>
+    </plurals>
+</resources>
