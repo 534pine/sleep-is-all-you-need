@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- crescent moon -->
+    <path android:fillColor="#FFD166"
+        android:pathData="M72,22 a34,34 0 1,0 14,52 a27,27 0 1,1 -14,-52z" />
+    <!-- star -->
+    <path android:fillColor="#E8EAF6"
+        android:pathData="M78,26 l2.4,5.6 5.6,2.4 -5.6,2.4 -2.4,5.6 -2.4,-5.6 -5.6,-2.4 5.6,-2.4z" />
+    <path android:fillColor="#8FE3CF"
+        android:pathData="M86,58 l1.6,3.8 3.8,1.6 -3.8,1.6 -1.6,3.8 -1.6,-3.8 -3.8,-1.6 3.8,-1.6z" />
+</vector>
